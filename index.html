@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel & Hospitality: A Guide for Brazilians</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3f51b5; /* A deep, rich blue */
+            --accent-color: #ffeb3b; /* A vibrant yellow for highlights */
+            --text-light: #e0e0e0;
+            --background-dark: #141414; /* Netflix-style dark background */
+            --card-dark: rgba(255, 255, 255, 0.05); /* Semi-transparent card background */
+            --card-border: rgba(255, 255, 255, 0.1);
+            --gradient-start: #141414;
+            --gradient-end: #0a0a0a;
+            --light-blue: #03a9f4;
+            --light-purple: #9c27b0;
+            --correct-green: #2ecc71;
+            --incorrect-red: #e74c3c;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            background: var(--card-dark);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--light-blue);
+        }
+
+        .section {
+            display: none;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: opacity 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--light-blue);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-button, .quiz-button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button:hover, .quiz-button:hover {
+            background-color: var(--light-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .quiz-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-question input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .quiz-question input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .quiz-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: background-color 0.5s ease;
+        }
+
+        .correct {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--correct-green);
+            border: 1px solid var(--correct-green);
+        }
+
+        .incorrect {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--incorrect-red);
+            border: 1px solid var(--incorrect-red);
+        }
+
+        .back-to-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-to-home button {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-to-home button:hover {
+            background-color: rgba(255, 235, 59, 0.1);
+        }
+
+        .dialogue-container {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .dialogue-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .dialogue-item p {
+            margin: 0;
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        .customer {
+            justify-content: flex-end;
+        }
+        .customer p {
+            background-color: var(--light-purple);
+            box-shadow: 0 4px 10px rgba(156, 39, 176, 0.3);
+        }
+        .receptionist p {
+            background-color: var(--light-blue);
+            box-shadow: 0 4px 10px rgba(3, 169, 244, 0.3);
+        }
+        .role {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .booking-steps {
+            list-style: none;
+            padding-left: 0;
+            counter-reset: my-counter;
+        }
+        
+        .booking-steps li::before {
+            content: counter(my-counter);
+            background-color: var(--accent-color);
+            color: var(--background-dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .drag-and-drop-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .exercise {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .draggable-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            min-height: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px dashed var(--accent-color);
+        }
+
+        .draggable {
+            background-color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .draggable:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        
+        .droppable {
+            min-width: 120px;
+            min-height: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: var(--text-light);
+            padding: 0.2rem;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+        
+        .droppable.dragover {
+            border: 2px solid var(--accent-color);
+        }
+
+        .droppable.correct-drop {
+            border-color: var(--correct-green);
+        }
+        
+        .droppable.incorrect-drop {
+            border-color: var(--incorrect-red);
+        }
+
+        .droppable.filled {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dnd-solution {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .dnd-solution.correct {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--correct-green);
+            border: 1px solid var(--correct-green);
+        }
+        
+        .dnd-solution.incorrect {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--incorrect-red);
+            border: 1px solid var(--incorrect-red);
+        }
+        
+        .dnd-check-button {
+            margin-top: 1rem;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .dnd-check-button:hover {
+            background-color: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+
+    <!-- The user experience starts here! Let's give them a great welcome. -->
+    <div class="header" id="welcome-section">
+        <h1>Welcome to Hotel English! 🏨</h1>
+        <p>Let's get started on your journey! ✈️</p>
+        <div class="nav-buttons">
+            <button class="nav-button" onclick="showSection('staff-section')">Meet the Staff 🤝 (Conheça a Equipe)</button>
+            <button class="nav-button" onclick="showSection('vocab-section')">Vocab Masterclass 🗣️ (Vocabulário)</button>
+            <button class="nav-button" onclick="showSection('checkin-section')">Check-in Simulation 🔑 (Simulação de Check-in)</button>
+            <button class="nav-button" onclick="showSection('conditions-section')">Important Conditions 📜 (Condições Importantes)</button>
+            <button class="nav-button" onclick="showSection('stories-section')">Let's Read a Story! 📖 (Vamos Ler uma História!)</button>
+            <button class="nav-button" onclick="showSection('scenarios-section')">More Hotel Scenarios 🗺️ (Mais Cenários de Hotel)</button>
+            <button class="nav-button" onclick="showSection('drag-drop-section')">Drag & Drop Exercises 🧩 (Exercícios de Arrastar)</button>
+        </div>
+    </div>
+
+    <!-- Section 1: Hotel Staff -->
+    <div class="section" id="staff-section">
+        <h2>Who's Who at the Hotel? 🤔 (Quem é Quem no Hotel?)</h2>
+        <p>Before you even step inside, you might meet some key players! Here are the people who make your hotel experience smooth and awesome. ✨</p>
+        
+        <h3>The Porter & Bell Girl 🔔 (O Mensageiro & a Mensageira)</h3>
+        <p><strong>The Porter</strong> or <strong>Doorman</strong> is the person who welcomes you at the front door. Their main job is to carry your heavy luggage from the taxi to the reception desk. They are the first face of the hotel's hospitality! (O **Mensageiro** ou **Porteiro** é a pessoa que te recebe na porta da frente. O trabalho principal deles é carregar sua bagagem pesada do táxi até a recepção. Eles são a primeira cara da hospitalidade do hotel!)</p>
+        <p><strong>The Bell Girl</strong> is the one who helps you after check-in. Her job is to carry your luggage from the reception and take it all the way to your room. Very helpful! 😉 (A **Mensageira** é a pessoa que te ajuda depois do check-in. O trabalho dela é carregar sua bagagem da recepção e levá-la até o seu quarto. Muito útil!)</p>
+
+        <h3>The Front Desk Attendant & Night Porter 🌙 (O Atendente da Recepção & o Porteiro Noturno)</h3>
+        <p><strong>The Front Desk Attendant</strong> is the worker at the reception who will handle your reservation, take your payment, and give you your room key. They are the people you talk to the most during your stay. (O **Atendente da Recepção** é o funcionário na recepção que vai cuidar da sua reserva, aceitar seu pagamento e te dar a chave do quarto. Eles são as pessoas com quem você mais fala durante a sua estadia.)</p>
+        <p><strong>The Night Porter</strong> is the person who is on duty at the main reception desk throughout the night. If you need something in the middle of the night, they are the one to help you! (O **Porteiro Noturno** é a pessoa que fica de plantão na recepção principal durante a noite. Se você precisar de algo no meio da noite, ele é quem vai te ajudar!)</p>
+
+        <h3>The Concierge 👑 (O Concierge)</h3>
+        <p>The <strong>Concierge</strong> is a very polite and highly trained hotel employee. They are the crew of a luxury hotel and have many responsibilities, like helping you with travel arrangements, restaurant reservations, or getting tickets to a show. They are like a personal guide! 🗺️ (O **Concierge** é um funcionário de hotel muito educado e altamente treinado. Eles fazem parte da equipe de um hotel de luxo e têm muitas responsabilidades, como te ajudar com arranjos de viagem, reservas em restaurantes ou conseguir ingressos para um show. Eles são como um guia pessoal!)</p>
+
+        <div class="quiz-section">
+            <h3>Staff Checkpoint! ✍️ (Teste sobre a Equipe!)</h3>
+            <p>Ready to test your knowledge? Try to answer the questions below.</p>
+            <div class="quiz-question">
+                <p>1. Who carries your luggage from the taxi to the reception? (A porter or a bell girl)</p>
+                <input type="text" id="q1-staff">
+            </div>
+            <div class="quiz-question">
+                <p>2. Who is on duty at the reception during the night?</p>
+                <input type="text" id="q2-staff">
+            </div>
+            <div class="quiz-question">
+                <p>3. What is the name for the person who is like a personal guide for hotel guests, helping with travel and reservations?</p>
+                <input type="text" id="q3-staff">
+            </div>
+            <button class="quiz-button" onclick="checkStaffQuiz()">Check Answers (Verificar Respostas)</button>
+            <div class="quiz-result" id="staff-quiz-result"></div>
+        </div>
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+
+    <!-- Section 2: Vocab Masterclass -->
+    <div class="section" id="vocab-section">
+        <h2>Hotel Vocabulary 🗣️ (Vocabulário de Hotel)</h2>
+        <p>Let's learn some useful words and phrases that will make your trip a piece of cake! 🍰</p>
+
+        <h3>At the Front Desk 🛎️ (Na Recepção)</h3>
+        <ul>
+            <li><strong>To check someone in:</strong> to verify a reservation, accept payment, and hand over the keys. This is what the front desk attendant does! (<strong>Fazer o check-in de alguém:</strong> verificar uma reserva, aceitar o pagamento e entregar as chaves. É o que o atendente da recepção faz!)</li>
+            <li><strong>Keycard:</strong> a magnetic card that you use to open your room door. It’s also called a <strong>badge</strong>, <strong>swipe</strong>, <strong>key</strong>, or <strong>card</strong>. In Portuguese, you might say "crachá". (<strong>Cartão-chave:</strong> um cartão magnético que você usa para abrir a porta do seu quarto. Também é chamado de **badge**, **swipe**, **key**, ou **card**. Em português, você pode dizer "crachá".)</li>
+            <li><strong>To swipe in:</strong> to place your keycard on the sensor to enter a room or building. The opposite is <strong>to swipe out</strong>. (<strong>Passar o cartão para entrar:</strong> colocar o seu cartão-chave no sensor para entrar em um quarto ou prédio. O oposto é **passar o cartão para sair**.)</li>
+            <li><strong>To seek:</strong> to look for something or try to do something. Example: "I'm seeking a good restaurant." (<strong>Procurar:</strong> buscar por algo ou tentar fazer algo. Exemplo: "Estou procurando um bom restaurante.")</li>
+            <li><strong>Front door:</strong> the main entrance of a hotel. (<strong>Porta da frente:</strong> a entrada principal de um hotel.)</li>
+            <li><strong>Luggage / Baggage:</strong> this is a general term for all your bags and suitcases. Remember, you don't add an "S" to it! (<strong>Bagagem:</strong> termo geral para todas as suas malas e bolsas. Lembre-se, não se adiciona um "S"!)</li>
+        </ul>
+        
+        <h3>At the Hotel & Around Town 🏙️ (No Hotel e Pela Cidade)</h3>
+        <ul>
+            <li><strong>Hold the line:</strong> to wait on the phone. Example: "Could you hold on the line, please?" (<strong>Aguardar na linha</strong>)</li>
+            <li><strong>In cash:</strong> to pay with physical money, not a card. Example: "You can pay in cash." (<strong>Em dinheiro</strong>)</li>
+            <li><strong>Laundry / Dry cleaning:</strong> a service for washing clothes. (<strong>Lavanderia</strong>)</li>
+            <li><strong>Out of order / Out of use:</strong> not working or broken. Example: "The elevator is out of order." (<strong>Fora de serviço, quebrado</strong>)</li>
+            <li><strong>Parking lot / Parking space / Parking spot:</strong> the area where you can park your car. (<strong>Vaga de estacionamento</strong>)</li>
+            <li><strong>Sea view:</strong> when your room has a view of the ocean. Example: "Every room has a sea view." (<strong>Vista para o mar</strong>)</li>
+            <li><strong>To miss:</strong> to not reach or lose something. Example: "He missed the bus." (<strong>Perder, não alcançar</strong>)</li>
+            <li><strong>Lead:</strong> to take or guide to a place. Example: "Does this street lead to the Market?" (<strong>Levar a, conduzir</strong>)</li>
+            <li><strong>On the dot / Punctual:</strong> exactly on time. Example: "I need you here at 8 o'clock on the dot!" (<strong>Em ponto, pontual</strong>)</li>
+            <li><strong>To run out of:</strong> to not have any more of something. Example: "Listen, I can’t run out of water!" (<strong>Ficar sem, esgotar</strong>)</li>
+            <li><strong>To take / accept::</strong> to receive. Example: "Do you take credit cards?" (<strong>Aceitar, receber</strong>)</li>
+            <li><strong>Complaint:</strong> a statement that something is unsatisfactory or unacceptable. (<strong>Reclamação</strong>)</li>
+            <li><strong>Destination / Stop:</strong> the place to which one is going. (<strong>Destino, lugar para onde se vai</strong>)</li>
+            <li><strong>Duty:</strong> a moral or legal obligation. (<strong>Dever, obrigação</strong>)</li>
+            <li><strong>Figure out:</strong> to solve or understand something. (<strong>Compreender, descobrir</strong>)</li>
+        </ul>
+
+        <div class="quiz-section">
+            <h3>Vocab Checkpoint! 📝 (Teste de Vocabulário!)</h3>
+            <p>Match the English term to its Portuguese translation. Use your memory!</p>
+            <div class="quiz-question">
+                <p>1. How do you say "Em dinheiro" in English?</p>
+                <input type="text" id="q1-vocab">
+            </div>
+            <div class="quiz-question">
+                <p>2. What is the English term for "Lavanderia"?</p>
+                <input type="text" id="q2-vocab">
+            </div>
+            <div class="quiz-question">
+                <p>3. If a hotel elevator is "out of use," what does that mean?</p>
+                <input type="text" id="q3-vocab">
+            </div>
+            <button class="quiz-button" onclick="checkVocabQuiz()">Check Answers (Verificar Respostas)</button>
+            <div class="quiz-result" id="vocab-quiz-result"></div>
+        </div>
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+
+    <!-- Section 3: Check-in Simulation -->
+    <div class="section" id="checkin-section">
+        <h2>Check-in Simulation 💬 (Simulação de Check-in)</h2>
+        <p>Now, let's practice! Here is a sample conversation at the front desk. "C" is the Customer (you!) and "R" is the Receptionist.</p>
+
+        <div class="dialogue-container">
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Hi there! Welcome to Paddy Guest house! How may I help you today? (Olá! Bem-vindo(a) à Paddy Guest house! Como posso ajudá-lo(a)?)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> Sure, I have a room reservation. (Claro, eu tenho uma reserva de quarto.)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Alright! May I get your name, please? (Tudo bem! Posso pegar o seu nome, por favor?)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> Daby.</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Was the booking made on your name? (A reserva foi feita no seu nome?)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> Actually, on my spouse's name. (The name is Vishul Daby) (Na verdade, no nome do meu cônjuge. O nome é Vishul Daby.)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> We have a double room reservation for two nights, under the name of Vishul Daby. Is that correct? The cost is $190 per night, totaling $380. (Temos uma reserva para um quarto duplo por duas noites, no nome de Vishul Daby. Está correto? O custo é de $190 por noite, totalizando $380.)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> It's actually for one night only. There must be a mistake! (Na verdade, é apenas por uma noite. Deve haver um engano!)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> My apologies. I'll correct that for you. And would you prefer it with parking facility? The total will be $190. (Minhas desculpas. Vou corrigir isso para você. E você preferiria com a opção de estacionamento? O total será de $190.)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> No thank you! (Não, obrigado!)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Thank you. I'll go through your booking now. Please have a pen handy to take note of your reservation number. (Obrigado. Vou finalizar sua reserva agora. Por favor, tenha uma caneta à mão para anotar o seu número de reserva.)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> Great, thank you so much. (Ótimo, muito obrigado.)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> My pleasure. We'll see you in November, Mr. Daby. Have a nice day. (O prazer é meu. Nos vemos em novembro, Sr. Daby. Tenha um bom dia.)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> If you have any other questions, please do not hesitate to give us a call. (Se você tiver outras perguntas, por favor, não hesite em nos ligar.)</p>
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <h3>Check-in Checkpoint! 🔑 (Teste de Check-in!)</h3>
+            <p>Based on the dialogue, answer the questions below.</p>
+            <div class="quiz-question">
+                <p>1. How many nights did the customer originally book?</p>
+                <input type="number" id="q1-checkin">
+            </div>
+            <div class="quiz-question">
+                <p>2. What did the customer ask to have removed from the booking?</p>
+                <input type="text" id="q2-checkin">
+            </div>
+            <div class="quiz-question">
+                <p>3. What name was the reservation originally made under?</p>
+                <input type="text" id="q3-checkin">
+            </div>
+            <button class="quiz-button" onclick="checkCheckinQuiz()">Check Answers (Verificar Respostas)</button>
+            <div class="quiz-result" id="checkin-quiz-result"></div>
+        </div>
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+
+    <!-- Section 4: Important Conditions -->
+    <div class="section" id="conditions-section">
+        <h2>Important Conditions to Know 📜 (Condições Importantes que Você Precisa Saber)</h2>
+        <p>Before you book, it's super important to understand the rules. These are common conditions you'll find on many hotel websites. 🧐</p>
+        
+        <h3>Booking & Arrival 🗓️ (Reserva e Chegada)</h3>
+        <ul>
+            <li><strong>Citizenship/Residency:</strong> When you book, be sure to select your correct country of citizenship or residency. Some deals are only for residents, and you'll need to show a valid ID (like your national ID card or resident permit) upon arrival. (<strong>Cidadania/Residência:</strong> Ao reservar, certifique-se de selecionar seu país de cidadania ou residência correto. Algumas ofertas são apenas para residentes, e você precisará apresentar um documento de identificação válido ao chegar.)</li>
+            <li><strong>Booking Confirmation:</strong> You must always show your booking confirmation when you arrive. This is usually in an app or a printed document. 📲 (<strong>Confirmação da Reserva:</strong> Você sempre deve mostrar sua confirmação de reserva ao chegar. Geralmente, está em um aplicativo ou um documento impresso.)</li>
+            <li><strong>Arrival Time:</strong> It's a great idea to call the hotel directly to confirm your arrival time, especially if you think you'll be late. (<strong>Hora de Chegada:</strong> É uma ótima ideia ligar para o hotel diretamente para confirmar sua hora de chegada, especialmente se você acha que vai se atrasar.)</li>
+            <li><strong>Rates:</strong> The prices can change depending on the date and availability. Book early for the best prices! All prices are inclusive of VAT. (<strong>Tarifas:</strong> Os preços podem mudar dependendo da data e da disponibilidade. Reserve com antecedência para os melhores preços! Todos os preços incluem IVA.)</li>
+            <li><strong>Self-Catering:</strong> Unless specified, you are responsible for bringing your own food and beverages. (<strong>Auto-serviço:</strong> A menos que seja especificado, você é responsável por trazer sua própria comida e bebidas.)</li>
+        </ul>
+
+        <h3>Guests & Liabilities 🤝 (Hóspedes e Responsabilidades)</h3>
+        <ul>
+            <li><strong>Pax:</strong> This is a short term for "persons" or "people." The hotel is rented for the number of people you indicated when booking. (<strong>Pax:</strong> É um termo curto para "pessoas". O hotel é alugado para o número de pessoas que você indicou ao reservar.)</li>
+            <li><strong>Age Requirement:</strong> If you're traveling with a child, make sure you declare them and book the correct age group to avoid extra charges when you arrive. (<strong>Idade Mínima:</strong> Se você estiver viajando com uma criança, certifique-se de declará-la e reservar na faixa etária correta para evitar cobranças extras ao chegar.)</li>
+            <li><strong>Allergies:</strong> If you have any allergies or dietary restrictions, you must tell the hotel before you arrive. This is for your safety! 🍎 (<strong>Alergias:</strong> Se você tiver alguma alergia ou restrição alimentar, deve avisar o hotel antes de chegar. Isso é para sua segurança!)</li>
+            <li><strong>Visitors:</strong> In many hotels, visitors who are not on your reservation are not allowed on the premises. (<strong>Visitantes:</strong> Em muitos hotéis, visitantes que não estão na sua reserva não são permitidos nas instalações.)</li>
+            <li><strong>Liability:</strong> The hotel is responsible for the quality of the services they provide. (<strong>Responsabilidade:</strong> O hotel é responsável pela qualidade dos serviços que eles fornecem.)</li>
+        </ul>
+
+        <h3>Cancellations & Force Majeure ⛈️ (Cancelamentos e Força Maior)</h3>
+        <ul>
+            <li><strong>No-cancellation policy:</strong> Many bookings are non-refundable. Once you confirm, there are no cancellations or refunds. If you don't show up ("no-show"), you will be charged the total rate, and you can't reschedule or re-book. (<strong>Política de não cancelamento:</strong> Muitas reservas não são reembolsáveis. Depois de confirmar, não há cancelamentos ou reembolsos. Se você não aparecer ("no-show"), será cobrado o valor total, e você não pode reagendar ou fazer uma nova reserva.)</li>
+            <li><strong>Lockdown Protocol:</strong> If your booking falls during a government-mandated lockdown, it will be automatically canceled, and you'll get a store credit. (<strong>Protocolo de Lockdown:</strong> Se sua reserva ocorrer durante um lockdown ordenado pelo governo, ela será cancelada automaticamente, e você receberá um crédito na loja.)</li>
+            <li><strong>Cyclone/Hurricane Protocol:</strong> If a booking falls within a Cyclone Class 3 or higher, the reservation will be canceled and refunded as a store credit. (<strong>Protocolo de Ciclone/Furacão:</strong> Se uma reserva ocorrer durante um Ciclone Classe 3 ou superior, a reserva será cancelada e reembolsada como um crédito na loja.)</li>
+        </ul>
+
+        <div class="quiz-section">
+            <h3>Conditions Checkpoint! ✅ (Teste sobre as Condições!)</h3>
+            <p>True or False? (Verdadeiro ou Falso?)</p>
+            <div class="quiz-question">
+                <p>1. If you book a deal for residents of another country, you can still get that rate. (True or False)</p>
+                <input type="text" id="q1-conditions">
+            </div>
+            <div class="quiz-question">
+                <p>2. A "no-show" means you will not be charged the total rate. (True or False)</p>
+                <input type="text" id="q2-conditions">
+            </div>
+            <button class="quiz-button" onclick="checkConditionsQuiz()">Check Answers (Verificar Respostas)</button>
+            <div class="quiz-result" id="conditions-quiz-result"></div>
+        </div>
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+
+    <!-- Section 5: Stories -->
+    <div class="section" id="stories-section">
+        <h2>Let's Read a Story! 📖 (Vamos Ler uma História!)</h2>
+        <p>Learning new words is cool, but using them in a story is even better. Here are some short stories to help you see how all this vocabulary fits together. 💡</p>
+
+        <h3>Story 1: The First Impression 🥳 (História 1: A Primeira Impressão)</h3>
+        <p>As I pulled up to the hotel, the <strong>doorman</strong> opened the car door with a smile. He was so friendly! He helped me with my <strong>luggage</strong> and carried it to the <strong>front door</strong>. I went inside and spoke to the <strong>front desk attendant</strong> to <strong>check myself in</strong>. My room was on the fifth floor, and I used my new <strong>keycard</strong> to <strong>swipe in</strong>. (Assim que parei no hotel, o **porteiro** abriu a porta do carro com um sorriso. Ele foi tão amigável! Ele me ajudou com a minha **bagagem** e a carregou até a **porta da frente**. Eu entrei e falei com o **atendente da recepção** para **fazer meu check-in**. Meu quarto era no quinto andar, e eu usei meu novo **cartão-chave** para **passar o cartão para entrar**.)</p>
+
+        <h3>Story 2: The Lost Keys 🤦‍♂️ (História 2: As Chaves Perdidas)</h3>
+        <p>Oh no, I think I <strong>missed</strong> my flight! I need to call the hotel and see if they have another room for tonight. I hope they don't <strong>run out of</strong> space! I need to find the reception to ask. I hope they don't say that the reception is <strong>out of order</strong>. It's my <strong>duty</strong> to make sure everything is taken care of before I arrive. (Ah não, eu acho que **perdi** meu voo! Preciso ligar para o hotel e ver se eles têm outro quarto para hoje à noite. Espero que eles não **fiquem sem** espaço! Preciso encontrar a recepção para perguntar. Espero que eles não digam que a recepção está **fora de serviço**. É meu **dever** garantir que tudo esteja resolvido antes de eu chegar.)</p>
+        
+        <h3>Story 3: A Weekend Getaway 🏖️ (História 3: Uma Escapada de Fim de Semana)</h3>
+        <p>I have a reservation for a room with a beautiful <strong>sea view</strong>. I'm so excited! I'll also need a <strong>parking space</strong> for my car. When I get there, I hope the <strong>concierge</strong> can help me <strong>figure out</strong> the best places to visit. I want to go to the beach and explore the city, but I don't want to <strong>run out of</strong> money, so I'll try to pay everything <strong>in cash</strong>. (Eu tenho uma reserva para um quarto com uma bela **vista para o mar**. Estou tão animado(a)! Eu também vou precisar de uma **vaga de estacionamento** para o meu carro. Quando eu chegar lá, espero que o **concierge** possa me ajudar a **descobrir** os melhores lugares para visitar. Eu quero ir à praia e explorar a cidade, mas não quero **ficar sem** dinheiro, então vou tentar pagar tudo **em dinheiro**.)</p>
+
+        <h3>Story 4: The Unexpected Problem 😤 (História 4: O Problema Inesperado)</h3>
+        <p>As soon as I entered my room, I had to make a <strong>complaint</strong>. The air conditioning was <strong>out of use</strong>! I had to <strong>figure out</strong> what to do. I couldn't go my whole trip without cool air. So I decided to go down to the front desk and talk to the attendant. I waited for a minute, and then the attendant said, "Can I help you?" I said, "Yes, I need to make a <strong>complaint</strong> about my room!" (Assim que entrei no meu quarto, tive que fazer uma **reclamação**. O ar condicionado estava **fora de uso**! Tive que **descobrir** o que fazer. Eu não podia passar a minha viagem inteira sem ar fresco. Então decidi ir até a recepção e falar com o atendente. Esperei um minuto, e então o atendente disse: "Posso ajudar?" Eu disse: "Sim, preciso fazer uma **reclamação** sobre o meu quarto!")</p>
+        
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+    
+    <!-- Section 6: More Scenarios -->
+    <div class="section" id="scenarios-section">
+        <h2>More Hotel Scenarios 🗺️ (Mais Cenários de Hotel)</h2>
+        <p>Let's dive into some more practical situations you might encounter during your stay. From breakfast to booking, we've got you covered!</p>
+
+        <h3>Ordering Breakfast & Dining 🍽️ (Pedindo Café da Manhã e Refeições)</h3>
+        <p>The hotel restaurant is a great place to practice your English. Here are some useful phrases:</p>
+        <ul>
+            <li><strong>I'll have the scrambled eggs, please.</strong> (Eu vou querer os ovos mexidos, por favor.)</li>
+            <li><strong>Can I get some more coffee?</strong> (Posso pegar mais café?)</li>
+            <li><strong>Could you bring me a glass of water?</strong> (Você poderia me trazer um copo de água?)</li>
+            <li><strong>Do you have any vegetarian options?</strong> (Vocês têm alguma opção vegetariana?)</li>
+            <li><strong>What do you recommend?</strong> (O que você recomenda?)</li>
+        </ul>
+
+        <h3>Common Problems at the Hotel 😡 (Problemas Comuns no Hotel)</h3>
+        <p>Sometimes things go wrong. It's important to know how to politely report a problem to the front desk or concierge.</p>
+        <ul>
+            <li><strong>I'd like to report a problem with my room.</strong> (Eu gostaria de relatar um problema com meu quarto.)</li>
+            <li><strong>The air conditioning is not working.</strong> (O ar condicionado não está funcionando.)</li>
+            <li><strong>There's no hot water in the shower.</strong> (Não há água quente no chuveiro.)</li>
+            <li><strong>The TV is out of order.</strong> (A televisão está fora de serviço.)</li>
+            <li><strong>The Wi-Fi is very slow. Could you please check it?</strong> (O Wi-Fi está muito lento. Você poderia verificar?)</li>
+        </ul>
+
+        <h3>Booking a Room 💻 (Reservando um Quarto)</h3>
+        <h4>Conversation to Book a Room (on the phone) 📞 (Conversa para Reservar um Quarto - pelo telefone)</h4>
+        <div class="dialogue-container">
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Thank you for calling The Grand Hotel. How can I help you? (Obrigado por ligar para The Grand Hotel. Como posso ajudá-lo(a)?)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> Hello, I'd like to book a room for two people. (Olá, eu gostaria de reservar um quarto para duas pessoas.)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Certainly. What are your check-in and check-out dates? (Claro. Quais são as suas datas de **check-in** e **check-out**?)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> I'd like to check in on the 10th of July and check out on the 15th. (Eu gostaria de fazer o check-in no dia 10 de julho e o check-out no dia 15.)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> Let me check our availability for those dates... Yes, we have rooms available. Would you prefer a room with a city view or a sea view? (Deixe-me verificar nossa disponibilidade para essas datas... Sim, temos quartos disponíveis. Você prefere um quarto com vista para a cidade ou vista para o mar?)</p>
+            </div>
+            <div class="dialogue-item customer">
+                <p><span class="role">C:</span> A sea view, please. What is the rate per night? (Vista para o mar, por favor. Qual é a tarifa por noite?)</p>
+            </div>
+            <div class="dialogue-item receptionist">
+                <p><span class="role">R:</span> The rate is $250 per night, including breakfast. Can I get your full name and credit card information to finalize the booking? (A tarifa é de $250 por noite, incluindo café da manhã. Posso pegar seu nome completo e informações do cartão de crédito para finalizar a reserva?)</p>
+            </div>
+        </div>
+
+        <h4>Step-by-Step Guide to Booking Online 🌐 (Guia Passo a Passo para Reservar Online)</h4>
+        <p>Booking a room online is super easy! Most websites, like Booking.com, follow a similar process: (Reservar um quarto online é super fácil! A maioria dos sites, como o Booking.com, segue um processo similar:)</p>
+        <ol class="booking-steps">
+            <li><strong>Search for your Destination.</strong> On the homepage, there's a search box. Type in the city, like "Paris," and select your **check-in** and **check-out** dates. You'll also specify the number of people traveling. (<strong>Procure seu Destino.</strong> Na página inicial, há uma caixa de busca. Digite a cidade, como "Paris," e selecione suas datas de **check-in** e **check-out**. Você também irá especificar o número de pessoas viajando.)</li>
+            <li><strong>Review the Search Results.</strong> You'll see a list of hotels that fit your criteria. You can use filters to find the perfect place. For example, you can filter by price, rating, or facilities like a "swimming pool" or "free Wi-Fi." (<strong>Revise os Resultados da Busca.</strong> Você verá uma lista de hotéis que se encaixam nos seus critérios. Você pode usar filtros para encontrar o lugar perfeito. Por exemplo, você pode filtrar por preço, avaliação ou instalações como uma "piscina" ou "Wi-Fi grátis".)</li>
+            <li><strong>Select Your Hotel.</strong> Click on a hotel you like to see more details. This page has photos, a description, and guest reviews. This is where you can confirm it has everything you need. (<strong>Selecione seu Hotel.</strong> Clique em um hotel que você gostou para ver mais detalhes. Esta página tem fotos, uma descrição e avaliações de hóspedes. É aqui que você pode confirmar se ele tem tudo que você precisa.)</li>
+            <li><strong>Choose Your Room.</strong> Once you've selected a hotel, scroll down the page to see the different room types. They often show you the price, what's included (like breakfast or a sea view), and the cancellation policy. Make sure you read the **cancellation policy** carefully! (<strong>Escolha seu Quarto.</strong> Depois de selecionar um hotel, role a página para baixo para ver os diferentes tipos de quartos. Eles geralmente mostram o preço, o que está incluído (como café da manhã ou vista para o mar) e a política de cancelamento. Certifique-se de ler a **política de cancelamento** com atenção!)</li>
+            <li><strong>Enter Your Personal Information.</strong> Finally, you will be asked to provide your personal information, like your name, email address, and payment details. After you fill this out, click "Complete Booking." You will receive a **booking confirmation** email with all the details of your reservation. (<strong>Insira Suas Informações Pessoais.</strong> Por fim, você será solicitado(a) a fornecer suas informações pessoais, como seu nome, endereço de e-mail e dados de pagamento. Depois de preencher, clique em "Concluir Reserva." Você receberá um e-mail de **confirmação da reserva** com todos os detalhes.)</li>
+        </ol>
+
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+
+    <!-- Section 7: Drag & Drop Exercises -->
+    <div class="section" id="drag-drop-section">
+        <h2>Drag & Drop Exercises 🧩 (Exercícios de Arrastar e Soltar)</h2>
+        <p>Let's practice! Drag the correct words to the empty spaces to complete the sentences. (Vamos praticar! Arraste as palavras corretas para os espaços vazios para completar as frases.)</p>
+        <p>You can drag the words from the box below and drop them into the empty slots. (Você pode arrastar as palavras da caixa abaixo e soltá-las nos espaços vazios.)</p>
+
+        <div class="drag-and-drop-container">
+
+            <div class="exercise" id="ex1">
+                <div class="draggable-words" id="drag-box-1">
+                    <span class="draggable" draggable="true">concierge</span>
+                    <span class="draggable" draggable="true">porter</span>
+                    <span class="draggable" draggable="true">bell girl</span>
+                    <span class="draggable" draggable="true">night porter</span>
+                </div>
+                <p>The <span class="droppable" data-correct="porter"></span> helped me carry my bags to the reception.</p>
+                <p>The <span class="droppable" data-correct="bell girl"></span> carried my luggage to the room.</p>
+                <p>The <span class="droppable" data-correct="concierge"></span> helped me get tickets to the show.</p>
+                <p>The <span class="droppable" data-correct="night porter"></span> was on duty at the front desk all night.</p>
+                <button class="dnd-check-button" onclick="checkDragAndDrop('ex1')">Check Answers (Verificar)</button>
+                <div class="dnd-solution" id="solution-ex1"></div>
+            </div>
+
+            <div class="exercise" id="ex2">
+                <div class="draggable-words" id="drag-box-2">
+                    <span class="draggable" draggable="true">sea view</span>
+                    <span class="draggable" draggable="true">out of order</span>
+                    <span class="draggable" draggable="true">in cash</span>
+                    <span class="draggable" draggable="true">run out of</span>
+                    <span class="draggable" draggable="true">luggage</span>
+                </div>
+                <p>The TV in my room is <span class="droppable" data-correct="out of order"></span>.</p>
+                <p>I hope the hotel doesn't <span class="droppable" data-correct="run out of"></span> towels.</p>
+                <p>My room has a beautiful <span class="droppable" data-correct="sea view"></span>.</p>
+                <p>I would like to pay for the room <span class="droppable" data-correct="in cash"></span>.</p>
+                <p>Please take care of my <span class="droppable" data-correct="luggage"></span> while I check in.</p>
+                <button class="dnd-check-button" onclick="checkDragAndDrop('ex2')">Check Answers (Verificar)</button>
+                <div class="dnd-solution" id="solution-ex2"></div>
+            </div>
+
+            <div class="exercise" id="ex3">
+                <div class="draggable-words" id="drag-box-3">
+                    <span class="draggable" draggable="true">check in</span>
+                    <span class="draggable" draggable="true">swipe in</span>
+                    <span class="draggable" draggable="true">swipe out</span>
+                    <span class="draggable" draggable="true">keycard</span>
+                </div>
+                <p>I need to use my <span class="droppable" data-correct="keycard"></span> to open my door.</p>
+                <p>I will <span class="droppable" data-correct="check in"></span> at 3 PM.</p>
+                <p>The opposite of <span class="droppable" data-correct="swipe in"></span> is <span class="droppable" data-correct="swipe out"></span>.</p>
+                <button class="dnd-check-button" onclick="checkDragAndDrop('ex3')">Check Answers (Verificar)</button>
+                <div class="dnd-solution" id="solution-ex3"></div>
+            </div>
+
+            <div class="exercise" id="ex4">
+                <div class="draggable-words" id="drag-box-4">
+                    <span class="draggable" draggable="true">Complaint</span>
+                    <span class="draggable" draggable="true">Duty</span>
+                    <span class="draggable" draggable="true">Miss</span>
+                    <span class="draggable" draggable="true">Hold the line</span>
+                </div>
+                <p>I need to make a <span class="droppable" data-correct="Complaint"></span> about the service.</p>
+                <p>Please <span class="droppable" data-correct="Hold the line"></span>, I will connect you to the manager.</p>
+                <p>I don't want to <span class="droppable" data-correct="Miss"></span> my flight home.</p>
+                <p>It is my <span class="droppable" data-correct="Duty"></span> to report any problems I see.</p>
+                <button class="dnd-check-button" onclick="checkDragAndDrop('ex4')">Check Answers (Verificar)</button>
+                <div class="dnd-solution" id="solution-ex4"></div>
+            </div>
+            
+            <div class="exercise" id="ex5">
+                <div class="draggable-words" id="drag-box-5">
+                    <span class="draggable" draggable="true">Liability</span>
+                    <span class="draggable" draggable="true">Self-Catering</span>
+                    <span class="draggable" draggable="true">No-cancellation policy</span>
+                    <span class="draggable" draggable="true">Pax</span>
+                </div>
+                <p>The hotel has a <span class="droppable" data-correct="No-cancellation policy"></span>, so I can't get a refund.</p>
+                <p>The booking is for two <span class="droppable" data-correct="Pax"></span>.</p>
+                <p>The hotel's <span class="droppable" data-correct="Liability"></span> is for the quality of their services.</p>
+                <p>This room is <span class="droppable" data-correct="Self-Catering"></span>, so I need to bring my own food.</p>
+                <button class="dnd-check-button" onclick="checkDragAndDrop('ex5')">Check Answers (Verificar)</button>
+                <div class="dnd-solution" id="solution-ex5"></div>
+            </div>
+
+        </div>
+
+        <div class="back-to-home">
+            <button onclick="showSection('welcome-section')">Back to Home (Voltar ao Início)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        showSection('welcome-section');
+        setupDragAndDrop();
+    });
+
+    function showSection(sectionId) {
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) {
+            activeSection.classList.add('active');
+        }
+
+        const welcomeSection = document.getElementById('welcome-section');
+        if (sectionId === 'welcome-section') {
+            welcomeSection.style.display = 'block';
+        } else {
+            welcomeSection.style.display = 'none';
+        }
+    }
+
+    // --- Quiz Logic ---
+    function checkStaffQuiz() {
+        const q1 = document.getElementById('q1-staff').value.toLowerCase().trim();
+        const q2 = document.getElementById('q2-staff').value.toLowerCase().trim();
+        const q3 = document.getElementById('q3-staff').value.toLowerCase().trim();
+        const resultDiv = document.getElementById('staff-quiz-result');
+
+        const correct1 = ['porter', 'a porter'];
+        const correct2 = ['night porter', 'a night porter'];
+        const correct3 = ['concierge', 'a concierge'];
+        
+        let correctCount = 0;
+        let feedback = '';
+
+        if (correct1.includes(q1)) {
+            feedback += '1. Correct! 🎉 ';
+            correctCount++;
+        } else {
+            feedback += `1. Incorrect. The correct answer is "A porter". `;
+        }
+
+        if (correct2.includes(q2)) {
+            feedback += '2. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `2. Incorrect. The correct answer is "Night porter".`;
+        }
+        
+        if (correct3.includes(q3)) {
+            feedback += '3. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `3. Incorrect. The correct answer is "Concierge".`;
+        }
+
+        resultDiv.innerHTML = feedback;
+        if (correctCount === 3) {
+            resultDiv.className = 'quiz-result correct';
+        } else {
+            resultDiv.className = 'quiz-result incorrect';
+        }
+    }
+
+    function checkVocabQuiz() {
+        const q1 = document.getElementById('q1-vocab').value.toLowerCase().trim();
+        const q2 = document.getElementById('q2-vocab').value.toLowerCase().trim();
+        const q3 = document.getElementById('q3-vocab').value.toLowerCase().trim();
+        const resultDiv = document.getElementById('vocab-quiz-result');
+
+        let correctCount = 0;
+        let feedback = '';
+
+        if (q1 === 'in cash') {
+            feedback += '1. Correct! 🎉 ';
+            correctCount++;
+        } else {
+            feedback += `1. Incorrect. The correct answer is "In cash". `;
+        }
+
+        if (q2 === 'laundry' || q2 === 'dry cleaning') {
+            feedback += '2. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `2. Incorrect. The correct answers are "Laundry" or "Dry cleaning".`;
+        }
+        
+        if (q3.includes('not working') || q3.includes('broken')) {
+            feedback += '3. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `3. Incorrect. The correct answer is that it's "not working" or "broken".`;
+        }
+
+        resultDiv.innerHTML = feedback;
+        if (correctCount === 3) {
+            resultDiv.className = 'quiz-result correct';
+        } else {
+            resultDiv.className = 'quiz-result incorrect';
+        }
+    }
+
+    function checkCheckinQuiz() {
+        const q1 = document.getElementById('q1-checkin').value.trim();
+        const q2 = document.getElementById('q2-checkin').value.toLowerCase().trim();
+        const q3 = document.getElementById('q3-checkin').value.toLowerCase().trim();
+        const resultDiv = document.getElementById('checkin-quiz-result');
+
+        let correctCount = 0;
+        let feedback = '';
+
+        if (q1 === '2' || q1 === 'two') {
+            feedback += '1. Correct! 🎉 ';
+            correctCount++;
+        } else {
+            feedback += `1. Incorrect. The customer originally booked for "2" nights. `;
+        }
+
+        if (q2 === 'parking facility' || q2 === 'parking' || q2 === 'parking lot') {
+            feedback += '2. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `2. Incorrect. The customer asked to have the "parking facility" removed.`;
+        }
+        
+        if (q3.includes('vishul daby')) {
+            feedback += '3. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `3. Incorrect. The correct answer is "Vishul Daby".`;
+        }
+
+        resultDiv.innerHTML = feedback;
+        if (correctCount === 3) {
+            resultDiv.className = 'quiz-result correct';
+        } else {
+            resultDiv.className = 'quiz-result incorrect';
+        }
+    }
+
+    function checkConditionsQuiz() {
+        const q1 = document.getElementById('q1-conditions').value.toLowerCase().trim();
+        const q2 = document.getElementById('q2-conditions').value.toLowerCase().trim();
+        const resultDiv = document.getElementById('conditions-quiz-result');
+        
+        let correctCount = 0;
+        let feedback = '';
+
+        if (q1 === 'false') {
+            feedback += '1. Correct! 🎉 ';
+            correctCount++;
+        } else {
+            feedback += `1. Incorrect. The answer is "False". You may be charged the public rate. `;
+        }
+
+        if (q2 === 'false') {
+            feedback += '2. Correct! 🎉';
+            correctCount++;
+        } else {
+            feedback += `2. Incorrect. The answer is "False". A "no-show" will be charged the total rate.`;
+        }
+        
+        resultDiv.innerHTML = feedback;
+        if (correctCount === 2) {
+            resultDiv.className = 'quiz-result correct';
+        } else {
+            resultDiv.className = 'quiz-result incorrect';
+        }
+    }
+
+    // --- Drag and Drop Logic ---
+    function setupDragAndDrop() {
+        const draggables = document.querySelectorAll('.draggable');
+        const droppables = document.querySelectorAll('.droppable');
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', e.target.textContent);
+                e.dataTransfer.effectAllowed = 'move';
+                setTimeout(() => {
+                    e.target.style.opacity = '0.5';
+                }, 0);
+            });
+
+            draggable.addEventListener('dragend', (e) => {
+                e.target.style.opacity = '1';
+            });
+        });
+
+        droppables.forEach(droppable => {
+            droppable.addEventListener('dragover', (e) => {
+                e.preventDefault(); // This is crucial for enabling a drop
+                e.target.classList.add('dragover');
+            });
+
+            droppable.addEventListener('dragleave', (e) => {
+                e.target.classList.remove('dragover');
+            });
+
+            droppable.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const data = e.dataTransfer.getData('text/plain');
+                const droppedElement = document.querySelector(`.draggable[data-text="${data}"]`);
+
+                if (!e.target.querySelector('.draggable')) {
+                    const droppedElement = document.createElement('span');
+                    droppedElement.textContent = data;
+                    droppedElement.classList.add('draggable');
+                    droppedElement.setAttribute('draggable', 'false'); // Make it non-draggable once dropped
+                    e.target.appendChild(droppedElement);
+                    e.target.classList.add('filled');
+                    
+                    const originalDraggable = Array.from(document.querySelectorAll('.draggable')).find(el => el.textContent === data && el.getAttribute('draggable') === 'true');
+                    if (originalDraggable) {
+                        originalDraggable.remove();
+                    }
+                }
+                e.target.classList.remove('dragover');
+            });
+        });
+    }
+
+    function checkDragAndDrop(exerciseId) {
+        const exercise = document.getElementById(exerciseId);
+        const droppables = exercise.querySelectorAll('.droppable');
+        const solutionDiv = document.getElementById(`solution-${exerciseId}`);
+        let allCorrect = true;
+
+        droppables.forEach(droppable => {
+            droppable.classList.remove('correct-drop', 'incorrect-drop');
+            const droppedText = droppable.querySelector('.draggable')?.textContent.trim().toLowerCase();
+            const correctText = droppable.dataset.correct.toLowerCase();
+
+            if (droppedText === correctText) {
+                droppable.classList.add('correct-drop');
+            } else {
+                droppable.classList.add('incorrect-drop');
+                allCorrect = false;
+            }
+        });
+
+        solutionDiv.style.display = 'block';
+        if (allCorrect) {
+            solutionDiv.textContent = "All correct! Good job! 🎉";
+            solutionDiv.className = 'dnd-solution correct';
+        } else {
+            solutionDiv.textContent = "Some answers are incorrect. Try again! 🧐";
+            solutionDiv.className = 'dnd-solution incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
